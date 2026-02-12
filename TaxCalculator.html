@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Calculator – Portfolio Project</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:#fff;
+}
+
+/* MAIN WRAPPER */
+.wrapper{
+    width:100%;
+    max-width:900px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border-radius:22px;
+    padding:40px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.4);
+}
+
+/* LEFT CONTENT */
+.info h1{
+    font-size:clamp(26px,4vw,36px);
+    margin-bottom:15px;
+    line-height:1.2;
+}
+
+.info p{
+    font-size:15px;
+    opacity:0.9;
+    margin-bottom:25px;
+}
+
+.badges{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    padding:8px 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* CALCULATOR CARD */
+.calculator{
+    background:#ffffff;
+    color:#333;
+    border-radius:20px;
+    padding:30px;
+    width:100%;
+}
+
+.calculator h2{
+    text-align:center;
+    margin-bottom:5px;
+    font-size:22px;
+}
+
+.calculator span{
+    display:block;
+    text-align:center;
+    font-size:13px;
+    color:#777;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    font-size:13px;
+    margin-bottom:6px;
+    display:block;
+    color:#555;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-size:15px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    border:none;
+    border-radius:14px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+.result{
+    margin-top:22px;
+    padding:15px;
+    background:#f3f4f6;
+    border-radius:12px;
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    color:#111;
+    word-wrap:break-word;
+}
+
+/* TABLET */
+@media(max-width:900px){
+    .wrapper{
+        padding:30px;
+        gap:25px;
+    }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .wrapper{
+        grid-template-columns:1fr;
+        padding:25px;
+    }
+    .calculator{
+        padding:25px;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width:420px){
+    .wrapper{
+        padding:20px;
+    }
+    .calculator{
+        padding:20px;
+    }
+    button{
+        font-size:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="info">
+        <h1>Smart Tax Calculator</h1>
+        <p>
+            A modern tax calculation tool designed to demonstrate
+            clean UI, logical JavaScript, and responsive layout —
+            perfect for real-world fintech applications.
+        </p>
+
+        <div class="badges">
+            <div class="badge">HTML</div>
+            <div class="badge">CSS</div>
+            <div class="badge">JavaScript</div>
+            <div class="badge">Responsive UI</div>
+            <div class="badge">Portfolio Project</div>
+        </div>
+    </div>
+
+    <div class="calculator">
+        <h2>Tax Calculator</h2>
+        <span>Flat Tax Percentage</span>
+
+        <div class="input-group">
+            <label>Annual Income (₹)</label>
+            <input type="number" id="income" placeholder="900000">
+        </div>
+
+        <div class="input-group">
+            <label>Tax Rate (%)</label>
+            <input type="number" id="rate" placeholder="20">
+        </div>
+
+        <button onclick="calculateTax()">Calculate Tax</button>
+
+        <div class="result" id="result">
+            Your tax amount will appear here
+        </div>
+    </div>
+
+</div>
+
+<script>
+function calculateTax(){
+    let income = document.getElementById("income").value;
+    let rate = document.getElementById("rate").value;
+    let result = document.getElementById("result");
+
+    if(income === "" || rate === ""){
+        result.innerText = "Please enter all values";
+        return;
+    }
+
+    let tax = (income * rate) / 100;
+    result.innerText = "Tax Payable: ₹ " + Number(tax).toLocaleString();
+}
+</script>
+
+</body>
+</html>
